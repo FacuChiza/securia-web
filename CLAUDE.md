@@ -20,5 +20,5 @@ Landing de Securia: asistente con IA que lee planos de AutoCAD y propone planos 
 - TypeScript strictest (TS 6: @astrojs/check no soporta TS 7 todavía).
 
 ## Cuidado con
-- `site` en astro.config.mjs es un placeholder hasta tener dominio.
+- `site` en astro.config.mjs apunta a securia-web.vercel.app; cambiarlo al tener dominio propio.
 - El plano del hero es una ilustración: las áreas y distancias están calculadas a 20 px = 1 m; si cambiás la geometría, recalculá las etiquetas.
