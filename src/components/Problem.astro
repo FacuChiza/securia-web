@@ -1,0 +1,43 @@
+---
+import { pains, steps } from "../lib/content";
+---
+
+<section class="mx-auto max-w-6xl px-5 py-24">
+  <div class="max-w-2xl">
+    <p class="eyebrow mb-4">El problema</p>
+    <h2 class="text-3xl font-semibold sm:text-4xl">El plano de evacuación es criterio profesional. Dibujarlo, no.</h2>
+    <p class="mt-4 text-lg text-ink-muted">
+      La parte que importa es decidir. Pero la mayor parte del tiempo se va en tareas mecánicas que se repiten en cada
+      planta.
+    </p>
+  </div>
+  <ul class="mt-12 grid gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-3">
+    {pains.map((p, i) => (
+      <li class="bg-surface p-7">
+        <span class="font-mono text-xs text-ink-muted tabular-nums">0{i + 1}</span>
+        <h3 class="mt-3 text-lg font-semibold">{p.title}</h3>
+        <p class="mt-2 leading-relaxed text-ink-muted">{p.body}</p>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<section id="como-funciona" class="border-y border-line bg-bg-sunken">
+  <div class="mx-auto max-w-6xl px-5 py-24">
+    <div class="max-w-2xl">
+      <p class="eyebrow mb-4">Cómo funciona</p>
+      <h2 class="text-3xl font-semibold sm:text-4xl">Cuatro pasos, y vos tenés la última palabra en cada uno.</h2>
+    </div>
+    <ol class="relative mt-14 grid gap-10 md:grid-cols-4 md:gap-6 md:before:absolute md:before:top-5 md:before:right-0 md:before:left-0 md:before:border-t md:before:border-dashed md:before:border-accent/50 md:before:content-['']">
+      {steps.map((s) => (
+        <li class="relative">
+          <span class="relative grid size-10 place-items-center rounded-full border border-accent bg-bg-sunken font-mono text-sm font-semibold text-accent tabular-nums">
+            {s.n}
+          </span>
+          <h3 class="mt-5 text-lg font-semibold">{s.title}</h3>
+          <p class="mt-2 leading-relaxed text-ink-muted">{s.body}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

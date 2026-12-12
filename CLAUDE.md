@@ -1,0 +1,24 @@
+# Securia (landing)
+
+## Qué es
+Landing de Securia: asistente con IA que lee planos de AutoCAD y propone planos de evacuación para profesionales de HyS en Argentina. El profesional revisa y firma.
+
+## Comandos
+- `pnpm dev`: desarrollo en localhost:4321
+- `pnpm build`: astro check (typecheck) + build estático en `dist/`
+- `pnpm preview`: sirve el build
+
+## Arquitectura
+- Astro 7 + Tailwind 4 (vía @tailwindcss/vite), estático, sin JS de framework.
+- Copy en `src/lib/content.ts`. Secciones en `src/components/`.
+- Tokens de diseño (OKLCH, claro/oscuro con `data-theme`) en `src/styles/global.css`.
+- Lista de espera: POST JSON a `PUBLIC_WAITLIST_ENDPOINT` (.env). Sin esa variable no guarda nada.
+
+## Convenciones
+- Español rioplatense. Nunca decir que Securia "resuelve" o firma el plano: propone, el matriculado firma.
+- Sin testimonios, clientes ni métricas inventadas. Precios marcados como tentativos.
+- TypeScript strictest (TS 6: @astrojs/check no soporta TS 7 todavía).
+
+## Cuidado con
+- `site` en astro.config.mjs es un placeholder hasta tener dominio.
+- El plano del hero es una ilustración: las áreas y distancias están calculadas a 20 px = 1 m; si cambiás la geometría, recalculá las etiquetas.

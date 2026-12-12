@@ -1,0 +1,89 @@
+---
+const endpoint = import.meta.env.PUBLIC_WAITLIST_ENDPOINT ?? "";
+const field =
+  "mt-1.5 block w-full rounded-lg border border-line bg-bg px-3.5 py-2.5 text-base text-ink placeholder:text-ink-muted/60 transition-colors hover:border-ink-muted/50 focus:border-accent focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-accent";
+---
+
+<section id="acceso" class="blueprint border-t border-line">
+  <div class="mx-auto grid max-w-6xl items-start gap-12 px-5 py-24 lg:grid-cols-2">
+    <div>
+      <p class="eyebrow mb-4">Acceso anticipado</p>
+      <h2 class="text-3xl font-semibold sm:text-4xl">Probalo antes que nadie.</h2>
+      <p class="mt-4 max-w-lg text-lg leading-relaxed text-ink-muted">
+        Estamos abriendo el acceso de a poco, a profesionales y consultoras de higiene y seguridad. Dejanos tus datos y
+        te escribimos cuando haya lugar.
+      </p>
+    </div>
+    <form
+      id="waitlist"
+      data-endpoint={endpoint}
+      class="rounded-2xl border border-line bg-surface p-6 shadow-3 sm:p-8"
+      novalidate
+    >
+      <div class="grid gap-5 sm:grid-cols-2">
+        <label class="block text-sm font-medium">
+          Nombre
+          <input name="nombre" type="text" autocomplete="name" required placeholder="Ana Pérez…" class={field} />
+        </label>
+        <label class="block text-sm font-medium">
+          Email
+          <input name="email" type="email" autocomplete="email" spellcheck="false" required placeholder="ana@consultora.com.ar…" class={field} />
+        </label>
+        <label class="block text-sm font-medium">
+          Perfil
+          <select name="perfil" required class={field}>
+            <option value="independiente">Independiente</option>
+            <option value="consultora">Consultora</option>
+            <option value="empresa">Empresa (área HyS)</option>
+            <option value="otro">Otro</option>
+          </select>
+        </label>
+        <label class="block text-sm font-medium">
+          Provincia
+          <input name="provincia" type="text" autocomplete="address-level1" placeholder="CABA…" class={field} />
+        </label>
+      </div>
+      <button type="submit" class="btn btn-primary mt-6 w-full">Anotarme en la lista</button>
+      <p id="waitlist-status" class="mt-4 min-h-5 text-sm text-ink-muted" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+<script>
+  const form = document.getElementById("waitlist");
+  const status = document.getElementById("waitlist-status");
+
+  if (form instanceof HTMLFormElement && status) {
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (!form.checkValidity()) {
+        const invalid = form.querySelector<HTMLInputElement>(":invalid");
+        invalid?.focus();
+        status.textContent = "Revisá el nombre y el email.";
+        return;
+      }
+      const endpoint = form.dataset["endpoint"];
+      if (!endpoint) {
+        status.textContent = "La lista de espera todavía no está conectada. Volvé a intentar en unos días.";
+        return;
+      }
+      const button = form.querySelector("button");
+      button?.setAttribute("disabled", "");
+      status.textContent = "Enviando…";
+      try {
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify(Object.fromEntries(new FormData(form))),
+        });
+        if (!res.ok) throw new Error(String(res.status));
+        form.reset();
+        status.textContent = "Listo, quedaste anotado. Te vamos a escribir.";
+      } catch {
+        status.textContent = "No pudimos guardar tus datos. Probá de nuevo en un rato.";
+      } finally {
+        button?.removeAttribute("disabled");
+      }
+    });
+  }
+</script>

@@ -1,0 +1,24 @@
+---
+import { capabilities } from "../lib/content";
+import Icon from "./Icon.astro";
+---
+
+<section id="capacidades" class="mx-auto max-w-6xl px-5 py-24">
+  <div class="flex flex-wrap items-end justify-between gap-6">
+    <div class="max-w-2xl">
+      <p class="eyebrow mb-4">Capacidades</p>
+      <h2 class="text-3xl font-semibold sm:text-4xl">Hace el trabajo que nadie quiere hacer a mano.</h2>
+    </div>
+  </div>
+  <ul class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    {capabilities.map((c) => (
+      <li class="group rounded-2xl border border-line bg-surface p-6 shadow-1 transition-[border-color,box-shadow] hover:border-accent/60 hover:shadow-2">
+        <span class="grid size-10 place-items-center rounded-lg bg-accent-soft text-accent">
+          <Icon name={c.icon} />
+        </span>
+        <h3 class="mt-5 text-lg font-semibold">{c.title}</h3>
+        <p class="mt-2 leading-relaxed text-ink-muted">{c.body}</p>
+      </li>
+    ))}
+  </ul>
+</section>

@@ -1,0 +1,50 @@
+---
+import { pricing } from "../lib/content";
+
+const usd = (n: number) => n.toLocaleString("es-AR", { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
+---
+
+<section id="precios" class="mx-auto max-w-6xl px-5 py-24">
+  <div class="max-w-2xl">
+    <div class="mb-4 flex items-center gap-3">
+      <p class="eyebrow">Precios</p>
+      <span class="rounded-full bg-warn/15 px-2.5 py-0.5 font-mono text-[0.6875rem] font-semibold tracking-wider text-warn uppercase">Tentativos</span>
+    </div>
+    <h2 class="text-3xl font-semibold sm:text-4xl">Pagás por plano, no por licencia.</h2>
+    <p class="mt-4 text-lg text-ink-muted">
+      Todos los planes tienen las mismas funciones. Lo único que cambia es cuántos planos hacés por mes.
+    </p>
+  </div>
+  <ul class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+    {pricing.map((p) => (
+      <li
+        class:list={[
+          "relative flex flex-col rounded-2xl border bg-surface p-6",
+          p.featured ? "border-accent shadow-2 ring-1 ring-accent" : "border-line",
+        ]}
+      >
+        <h3 class="font-semibold">{p.name}</h3>
+        <p class="mt-1 text-sm text-ink-muted">{p.note}</p>
+        <p class="mt-6 flex items-baseline gap-1.5">
+          <span class="text-sm text-ink-muted">USD</span>
+          <span class="font-display text-4xl font-semibold tabular-nums">{p.price}</span>
+          <span class="text-sm text-ink-muted">/ {p.period}</span>
+        </p>
+        <dl class="mt-6 space-y-2 border-t border-line pt-5 text-sm">
+          <div class="flex justify-between gap-4">
+            <dt class="text-ink-muted">Planos incluidos</dt>
+            <dd class="font-medium tabular-nums">{p.plans}</dd>
+          </div>
+          <div class="flex justify-between gap-4">
+            <dt class="text-ink-muted">Por plano</dt>
+            <dd class="font-medium tabular-nums">USD {usd(Math.round((p.price / p.plans) * 100) / 100)}</dd>
+          </div>
+        </dl>
+        <a href="#acceso" class:list={["btn mt-6 w-full", p.featured ? "btn-primary" : "btn-ghost"]}>Anotarme</a>
+      </li>
+    ))}
+  </ul>
+  <p class="mt-6 text-sm text-ink-muted">
+    Un plano equivale a una planta. Valores de referencia en dólares, pueden cambiar antes del lanzamiento.
+  </p>
+</section>

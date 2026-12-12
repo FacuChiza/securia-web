@@ -1,0 +1,59 @@
+---
+import { norms } from "../lib/content";
+---
+
+<section id="normativa" class="border-y border-line bg-bg-sunken">
+  <div class="mx-auto max-w-6xl px-5 py-24">
+    <div class="max-w-2xl">
+      <p class="eyebrow mb-4">Base normativa</p>
+      <h2 class="text-3xl font-semibold sm:text-4xl">Pensado para la normativa argentina, no traducido.</h2>
+      <p class="mt-4 text-lg text-ink-muted">
+        Los criterios de cálculo salen de la norma que aplicás todos los días, no de un estándar extranjero adaptado.
+      </p>
+    </div>
+    <ul class="mt-12 grid gap-5 md:grid-cols-3">
+      {norms.map((n) => (
+        <li class="rounded-2xl border border-line bg-surface p-6">
+          <span class="inline-block rounded-full border border-line px-2.5 py-0.5 font-mono text-[0.6875rem] tracking-wider text-ink-muted uppercase">
+            {n.tag}
+          </span>
+          <h3 class="mt-4 text-xl font-semibold">{n.title}</h3>
+          <p class="mt-2 leading-relaxed text-ink-muted">{n.body}</p>
+        </li>
+      ))}
+    </ul>
+    <p class="mt-8 text-sm text-ink-muted">
+      ¿Trabajás con normativa provincial o municipal? <a href="#acceso" class="font-medium text-accent underline-offset-4 hover:underline">Contanos cuál</a> y la priorizamos.
+    </p>
+  </div>
+</section>
+
+<section class="relative overflow-hidden">
+  <div class="mx-auto grid max-w-6xl items-center gap-12 px-5 py-24 lg:grid-cols-2">
+    <div>
+      <p class="eyebrow mb-4">Responsabilidad</p>
+      <h2 class="text-4xl font-semibold sm:text-5xl">Securia propone.<br /><span class="text-accent">Vos firmás.</span></h2>
+      <p class="mt-6 max-w-lg text-lg leading-relaxed text-ink-muted">
+        El plano de evacuación es un documento con responsabilidad profesional. Securia hace lo repetitivo y te deja todo a
+        la vista: cada recorrido medido, cada criterio aplicado, cada duda marcada. La decisión y la firma son tuyas.
+      </p>
+    </div>
+    <ul class="space-y-3">
+      {[
+        ["Nada se dibuja sin tu aprobación", "Ves la propuesta completa antes de que toque el plano."],
+        ["Cada número tiene su porqué", "Recorridos, superficies y cantidades, con el criterio que se usó."],
+        ["Todo queda editable", "Capas propias en tu DWG. Si querés mover un extintor, lo movés."],
+      ].map(([t, d]) => (
+        <li class="flex gap-4 rounded-xl border border-line bg-surface p-5">
+          <span class="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-accent text-on-accent" aria-hidden="true">
+            <svg viewBox="0 0 24 24" class="size-3.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10" /></svg>
+          </span>
+          <span>
+            <span class="block font-semibold">{t}</span>
+            <span class="mt-1 block text-ink-muted">{d}</span>
+          </span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
