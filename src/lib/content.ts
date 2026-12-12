@@ -12,12 +12,14 @@ export interface Capability {
 
 export interface Plan {
   name: string;
-  price: number;
-  period: "plano" | "mes";
-  plans: number;
   note: string;
+  plantas: number;
+  price: number;
+  period: "pago único" | "mes";
   featured?: boolean;
 }
+
+export const EXTRA_PLANTA = 12;
 
 export interface Faq {
   q: string;
@@ -57,8 +59,8 @@ export const steps: Step[] = [
   },
   {
     n: "04",
-    title: "Revisás y lo dibuja",
-    body: "Te muestra el chequeo de calidad y lo que necesita que confirmes. Aprobás o corregís, y lo dibuja en capas propias.",
+    title: "Revisás, dibuja y documenta",
+    body: "Te muestra el chequeo de calidad y lo que necesita que confirmes. Aprobás, lo dibuja en capas propias y arma la documentación.",
   },
 ];
 
@@ -114,11 +116,20 @@ export const norms = [
 ] as const;
 
 export const pricing: Plan[] = [
-  { name: "Por plano", price: 9, period: "plano", plans: 1, note: "Para un trabajo puntual." },
-  { name: "Inicial", price: 29, period: "mes", plans: 10, note: "Profesional independiente." },
-  { name: "Profesional", price: 59, period: "mes", plans: 30, note: "Cartera de clientes estable.", featured: true },
-  { name: "Consultora", price: 119, period: "mes", plans: 80, note: "Equipos con varios matriculados." },
+  { name: "Planta suelta", note: "Para un trabajo puntual.", plantas: 1, price: 19, period: "pago único" },
+  { name: "Inicial", note: "Profesional independiente.", plantas: 5, price: 69, period: "mes" },
+  { name: "Profesional", note: "Cartera de clientes estable.", plantas: 15, price: 149, period: "mes", featured: true },
+  { name: "Estudio", note: "Equipos con varios matriculados.", plantas: 40, price: 299, period: "mes" },
 ];
+
+export const planDocs = [
+  { title: "Memoria descriptiva", body: "Edificio, actividad, ocupación y características constructivas." },
+  { title: "Cálculo de medios de escape", body: "Factor de ocupación, unidades de ancho de salida y distancias." },
+  { title: "Roles y cadena de mando", body: "Quién hace qué ante una emergencia, con sus reemplazos." },
+  { title: "Procedimientos", body: "Aviso, evacuación por planta, punto de encuentro y regreso." },
+  { title: "Planos por planta", body: "Uno por cada planta, con el mismo criterio y la misma simbología." },
+  { title: "Equipamiento por planta", body: "Extintores y señalética, con cantidad, tipo y ubicación." },
+] as const;
 
 export const faqs: Faq[] = [
   {
@@ -140,6 +151,18 @@ export const faqs: Faq[] = [
   {
     q: "¿Cuándo va a estar disponible?",
     a: "Estamos en desarrollo. Vamos a abrir el acceso anticipado de a poco, empezando por quienes se anoten en la lista.",
+  },
+  {
+    q: "¿Qué cuenta como una planta?",
+    a: "Cada nivel del edificio. Un edificio de planta baja y dos pisos son tres plantas, aunque cada una tenga varios ambientes.",
+  },
+  {
+    q: "¿Qué incluye cada planta?",
+    a: "Cada planta incluye su lámina de evacuación y su parte de la documentación del plan: memoria descriptiva, cálculo de medios de escape, roles, procedimientos y equipamiento. Todo editable, para que lo ajustes antes de firmar.",
+  },
+  {
+    q: "¿Qué no incluye?",
+    a: "Por ahora no incluye el estudio de carga de fuego, la capacitación de brigadistas ni la organización de simulacros.",
   },
   {
     q: "¿Los precios son definitivos?",

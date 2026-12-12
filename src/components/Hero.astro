@@ -3,27 +3,36 @@ import PlanIllustration from "./PlanIllustration.astro";
 ---
 
 <section class="blueprint relative overflow-hidden border-b border-line">
+  <div class="glow pointer-events-none absolute -top-40 right-[-10%] size-[42rem] rounded-full bg-accent/20 blur-[120px]" aria-hidden="true"></div>
   <div class="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-bg to-transparent"></div>
   <div class="relative mx-auto grid max-w-6xl items-center gap-12 px-5 pt-16 pb-20 lg:grid-cols-[1fr_1.15fr] lg:pt-24 lg:pb-28">
     <div>
-      <p class="eyebrow mb-5">Acceso anticipado · Hecho para Argentina</p>
-      <h1 class="text-4xl leading-[1.05] font-semibold sm:text-5xl lg:text-[3.6rem]">
-        Del DWG al plano de evacuación, <span class="text-accent">sin redibujar nada.</span>
+      <p class="eyebrow reveal mb-5">Acceso anticipado · Hecho para Argentina</p>
+      <h1 style="--d:1" class="reveal text-4xl leading-[1.05] font-semibold sm:text-5xl lg:text-[3.6rem]">
+        Del DWG al plan de evacuación, <span class="text-accent">sin redibujar nada.</span>
       </h1>
-      <p class="mt-6 max-w-xl text-lg leading-relaxed text-ink-muted">
+      <p style="--d:2" class="reveal mt-6 max-w-xl text-lg leading-relaxed text-ink-muted">
         Securia es un asistente con IA para profesionales de higiene y seguridad. Lee tu plano de AutoCAD, calcula los
-        recorridos a las salidas, propone extintores y señalética, y lo dibuja en capas editables. Vos revisás y firmás.
+        recorridos, ubica extintores y señalética, dibuja cada planta y arma la documentación del plan. Vos revisás y
+        firmás.
       </p>
-      <div class="mt-8 flex flex-wrap gap-3">
+      <div style="--d:3" class="reveal mt-8 flex flex-wrap gap-3">
         <a href="#acceso" class="btn btn-primary">Pedir acceso anticipado</a>
         <a href="#como-funciona" class="btn btn-ghost">Ver cómo funciona</a>
       </div>
-      <p class="mt-8 font-mono text-xs text-ink-muted">Decreto 351/79 · Ley 5920 CABA · ISO 23601</p>
+      <p style="--d:4" class="reveal mt-8 font-mono text-xs text-ink-muted">Decreto 351/79 · Ley 5920 CABA · ISO 23601</p>
     </div>
-    <div class="relative">
-      <div class="rounded-2xl border border-line bg-surface/70 p-3 shadow-3 backdrop-blur-sm sm:p-5">
+    <div class="reveal reveal-scale relative" style="--d:2">
+      <div class="float rounded-2xl border border-line bg-surface/70 p-3 shadow-3 backdrop-blur-sm sm:p-5">
         <PlanIllustration />
       </div>
     </div>
   </div>
 </section>
+
+<style>
+  .glow { animation: drift 14s ease-in-out infinite alternate; }
+  .float { animation: float 7s ease-in-out infinite; }
+  @keyframes drift { to { transform: translate(-8rem, 6rem) scale(1.15); } }
+  @keyframes float { 50% { transform: translateY(-10px); } }
+</style>

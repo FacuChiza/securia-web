@@ -3,7 +3,9 @@ import Base from "../layouts/Base.astro";
 import Header from "../components/Header.astro";
 import Hero from "../components/Hero.astro";
 import Problem from "../components/Problem.astro";
+import Analysis from "../components/Analysis.astro";
 import Capabilities from "../components/Capabilities.astro";
+import FullPlan from "../components/FullPlan.astro";
 import Norms from "../components/Norms.astro";
 import Pricing from "../components/Pricing.astro";
 import Faq from "../components/Faq.astro";
@@ -12,14 +14,16 @@ import Footer from "../components/Footer.astro";
 ---
 
 <Base
-  title="Securia · Planos de evacuación desde tu DWG"
-  description="Asistente con IA para profesionales de higiene y seguridad. Lee tu plano de AutoCAD, calcula recorridos, propone extintores y señalética, y lo dibuja en capas editables. Vos revisás y firmás."
+  title="Securia · Planos y plan de evacuación desde tu DWG"
+  description="Asistente con IA para profesionales de higiene y seguridad. Lee tu plano de AutoCAD, calcula recorridos, ubica extintores y señalética, dibuja cada planta y arma la documentación del plan de evacuación. Vos revisás y firmás."
 >
   <Header />
   <main id="contenido">
     <Hero />
     <Problem />
+    <Analysis />
     <Capabilities />
+    <FullPlan />
     <Norms />
     <Pricing />
     <Faq />

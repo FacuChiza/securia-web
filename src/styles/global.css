@@ -139,3 +139,39 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Scroll reveal: solo se oculta si hay JS */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--d, 0) * 90ms);
+}
+.js .reveal.reveal-left { transform: translateX(-32px); }
+.js .reveal.reveal-right { transform: translateX(32px); }
+.js .reveal.reveal-scale { transform: scale(0.94); }
+.js .reveal.is-visible { opacity: 1; transform: none; }
+
+.draw-line {
+  transform-origin: left center;
+  transition: transform 1.4s cubic-bezier(0.65, 0, 0.35, 1) 0.3s;
+}
+.js .draw-line { transform: scaleX(0); }
+.js .is-visible .draw-line,
+.js .draw-line.is-visible { transform: scaleX(1); }
+
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal, .js .draw-line { opacity: 1; transform: none; }
+}
+
+.js .steps::before {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1.6s cubic-bezier(0.65, 0, 0.35, 1) 0.2s;
+}
+.js .steps.is-visible::before { transform: scaleX(1); }
+@media (prefers-reduced-motion: reduce) {
+  .js .steps::before { transform: none; }
+}

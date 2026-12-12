@@ -1,0 +1,108 @@
+---
+import { planDocs } from "../lib/content";
+
+const pages = [
+  { title: "Plan de evacuación", sub: "Edificio Av. Ejemplo 1234 · 3 plantas", rot: -7, x: -34, y: 18 },
+  { title: "Medios de escape", sub: "Decreto 351/79 · Anexo VII", rot: 5, x: 30, y: 8 },
+  { title: "Roles ante la emergencia", sub: "Cadena de mando y procedimientos", rot: 0, x: 0, y: 0 },
+];
+---
+
+<section id="plan-completo" class="relative overflow-hidden">
+  <div class="mx-auto grid max-w-6xl items-center gap-16 px-5 py-24 lg:grid-cols-2">
+    <div>
+      <p class="eyebrow reveal mb-4">Plan de evacuación completo</p>
+      <h2 class="reveal text-3xl font-semibold sm:text-4xl" style="--d:1">No solo los planos. El plan entero, listo para revisar y firmar.</h2>
+      <p class="reveal mt-4 text-lg leading-relaxed text-ink-muted" style="--d:2">
+        Con los datos del edificio y lo que sale del análisis, Securia redacta la documentación del plan. Los números del
+        documento son los mismos que los del plano, así que no hay que pasar nada a mano.
+      </p>
+      <ul class="mt-8 grid gap-3 sm:grid-cols-2">
+        {planDocs.map((d, i) => (
+          <li class="reveal flex gap-3 rounded-xl border border-line bg-surface p-4" style={`--d:${i + 2}`}>
+            <span class="mt-0.5 grid size-6 shrink-0 place-items-center rounded-md bg-accent-soft font-mono text-[0.6875rem] font-semibold text-accent tabular-nums">
+              {String(i + 1).padStart(2, "0")}
+            </span>
+            <span>
+              <span class="block font-semibold leading-snug">{d.title}</span>
+              <span class="mt-1 block text-sm leading-snug text-ink-muted">{d.body}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="docs relative mx-auto aspect-[4/5] w-full max-w-[17rem] sm:max-w-sm" data-observe aria-hidden="true">
+      {pages.map((p, i) => (
+        <div
+          class="page absolute inset-0 flex flex-col rounded-xl border border-line bg-surface p-6 shadow-3"
+          style={`--rot:${p.rot}deg; --x:${p.x}px; --y:${p.y}px; --i:${i}`}
+        >
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-[0.625rem] tracking-widest text-ink-muted uppercase">Securia</span>
+            <span class="font-mono text-[0.625rem] text-ink-muted tabular-nums">{String(i + 1).padStart(2, "0")} / 03</span>
+          </div>
+          <p class="mt-6 font-display text-xl font-semibold leading-tight">{p.title}</p>
+          <p class="mt-1 text-xs text-ink-muted">{p.sub}</p>
+          <div class="mt-6 space-y-2.5">
+            {[92, 100, 78, 96, 64].map((w, j) => (
+              <div class="txt h-2 rounded-full bg-line" style={`width:${w}%; --j:${j}`}></div>
+            ))}
+          </div>
+          {i === 2 && (
+            <div class="mt-6 grid grid-cols-3 gap-2">
+              {["Coordinador", "Brigada", "Aviso"].map((r, j) => (
+                <div class="role rounded-lg border border-line p-2 text-center" style={`--j:${j}`}>
+                  <div class="mx-auto mb-1.5 size-5 rounded-full bg-accent-soft ring-1 ring-accent/40"></div>
+                  <span class="text-[0.625rem] font-medium text-ink-muted">{r}</span>
+                </div>
+              ))}
+            </div>
+          )}
+          <div class="mt-auto flex items-end justify-between gap-4 pt-6">
+            <div class="flex-1">
+              <span class="sig inline-flex items-center gap-1.5 rounded-full bg-warn/15 px-2.5 py-1 font-mono text-[0.625rem] font-semibold text-warn">
+                <span class="size-1.5 rounded-full bg-warn"></span>Listo para tu firma
+              </span>
+              <div class="mt-3 h-6 border-b border-dashed border-ink-muted/50 "></div>
+              <div class="mt-1 text-[0.625rem] text-ink-muted">Firma y matrícula del profesional</div>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .page {
+    transform: translate(0, 40px) rotate(0deg) scale(0.92);
+    opacity: 0;
+    transition:
+      transform 1s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.6s ease-out;
+    transition-delay: calc(var(--i) * 160ms);
+  }
+  .is-visible .page {
+    transform: translate(var(--x), var(--y)) rotate(var(--rot));
+    opacity: 1;
+  }
+  .docs:hover .page:nth-child(1) { transform: translate(calc(var(--x) - 24px), calc(var(--y) + 6px)) rotate(calc(var(--rot) - 4deg)); }
+  .docs:hover .page:nth-child(2) { transform: translate(calc(var(--x) + 24px), calc(var(--y) - 6px)) rotate(calc(var(--rot) + 4deg)); }
+  .txt { transform: scaleX(0); transform-origin: left; }
+  .is-visible .txt { animation: grow 0.7s cubic-bezier(0.22, 1, 0.36, 1) calc(0.6s + var(--i) * 160ms + var(--j) * 80ms) forwards; }
+  .role { opacity: 0; transform: translateY(8px); }
+  .is-visible .role { animation: rise 0.5s ease-out calc(1.4s + var(--j) * 120ms) forwards; }
+  .sig { opacity: 0; }
+  .is-visible .page:last-child .sig { animation: rise 0.5s ease-out 2s forwards; }
+
+  @keyframes grow { to { transform: scaleX(1); } }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .page { opacity: 1; transform: translate(var(--x), var(--y)) rotate(var(--rot)); }
+    .txt { transform: none; }
+    .role { opacity: 1; transform: none; }
+    .sig { opacity: 1; }
+  }
+</style>

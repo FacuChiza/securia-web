@@ -1,0 +1,214 @@
+---
+const W = 600;
+const SCAN = 2.6;
+const at = (x: number) => `--t:${(0.4 + (x / W) * SCAN).toFixed(2)}s`;
+
+const walls = [
+  "M40 40H560V80", "M560 120V360H310", "M270 360H40V130", "M40 90V40",
+  "M40 200H120", "M150 200H300", "M330 200H400",
+  "M220 40V200", "M400 40V250", "M400 280V360",
+];
+
+const doors = [
+  { d: "M120 200V170A30 30 0 0 1 150 200", x: 135, tx: 135, ty: 222 },
+  { d: "M300 200V170A30 30 0 0 1 330 200", x: 315, tx: 315, ty: 222 },
+  { d: "M400 250H430A30 30 0 0 1 400 280", x: 412, tx: 462, ty: 270 },
+];
+
+const furniture = [
+  "M70 70h50v24h-50z", "M140 70h50v24h-50z", "M70 130h40v40h-40z",
+  "M250 70h120v34h-120z", "M262 120h22v22h-22zM300 120h22v22h-22zM338 120h22v22h-22z",
+  "M440 160h90v30h-90z", "M440 300h40v40h-40z", "M190 250a24 24 0 1 0 48 0a24 24 0 1 0-48 0",
+];
+
+const rooms = [
+  { x: 165, y: 116, label: "LOCAL 1", area: "72 m²", fill: "M43 43h174v154h-174z" },
+  { x: 262, y: 172, label: "LOCAL 2", area: "72 m²", fill: "M223 43h174v154h-174z" },
+  { x: 480, y: 122, label: "LOCAL 3", area: "128 m²", fill: "M403 43h154v314h-154z" },
+  { x: 290, y: 300, label: "HALL", area: "144 m²", fill: "M43 203h354v154h-354z" },
+];
+
+const log: { text: string; tone?: "ok" | "warn" | "accent" }[] = [
+  { text: "Abriendo planta_baja.dwg" },
+  { text: "14 capas · 3 xrefs · 38 bloques" },
+  { text: "Muros en A-MUROS y A-MUROS-EXT", tone: "ok" },
+  { text: "3 puertas, 1 escalera", tone: "ok" },
+  { text: "4 locales cerrados · 416 m²", tone: "ok" },
+  { text: "2 salidas a vía pública", tone: "ok" },
+  { text: "Local 1: ¿ventana o puerta? Te pregunto", tone: "warn" },
+  { text: "Listo para calcular recorridos", tone: "accent" },
+];
+---
+
+<section id="analisis" class="relative overflow-hidden border-y border-line bg-bg-sunken">
+  <div class="mx-auto max-w-6xl px-5 py-24">
+    <div class="max-w-2xl">
+      <p class="eyebrow reveal mb-4">Análisis del plano</p>
+      <h2 class="reveal text-3xl font-semibold sm:text-4xl" style="--d:1">Entiende el plano antes de tocarlo.</h2>
+      <p class="reveal mt-4 text-lg text-ink-muted" style="--d:2">
+        Recorre el DWG capa por capa y separa lo que importa de lo que no. Muros, puertas, locales, escaleras y salidas por
+        un lado; mobiliario, cotas y textos sueltos por otro. Lo que no puede interpretar con seguridad, te lo pregunta.
+      </p>
+    </div>
+
+    <div class="cad-wrap reveal reveal-scale mt-12 grid overflow-hidden rounded-2xl border border-line shadow-3 lg:grid-cols-[1.6fr_1fr]" data-observe>
+      <div class="cad relative bg-[#0a0e17] p-4 sm:p-6">
+        <div class="mb-3 flex items-center gap-2 font-mono text-[0.6875rem] text-slate-400">
+          <span class="size-2.5 rounded-full bg-[#ff5f57]"></span>
+          <span class="size-2.5 rounded-full bg-[#febc2e]"></span>
+          <span class="size-2.5 rounded-full bg-[#28c840]"></span>
+          <span class="ml-2">planta_baja.dwg · Model</span>
+        </div>
+        <svg viewBox="0 0 600 400" class="h-auto w-full" role="img" aria-labelledby="cad-title">
+          <title id="cad-title">Ilustración del análisis de un plano: se identifican muros, puertas, locales y salidas, y se descarta el mobiliario</title>
+          <defs>
+            <linearGradient id="scan-grad" x1="0" x2="1">
+              <stop offset="0" stop-color="#2fd17a" stop-opacity="0"></stop>
+              <stop offset="0.85" stop-color="#2fd17a" stop-opacity="0.25"></stop>
+              <stop offset="1" stop-color="#2fd17a" stop-opacity="0.9"></stop>
+            </linearGradient>
+            <pattern id="cad-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+              <path d="M20 0H0V20" fill="none" stroke="#1b2333" stroke-width="1"></path>
+            </pattern>
+          </defs>
+          <rect width="600" height="400" fill="url(#cad-grid)"></rect>
+
+          <g class="room-fills">
+            {rooms.map((r) => <path d={r.fill} fill="#2fd17a" style={at(r.x)} />)}
+          </g>
+
+          <g class="furniture" fill="none" stroke-width="1.2">
+            {furniture.map((d, i) => <path d={d} stroke={i % 2 ? "#e05cf5" : "#3fd0e0"} style={at(Number(d.slice(1, 4)))} />)}
+            <g font-family="monospace" font-size="8" fill="#7ee08a" style={at(450)}>
+              <text x="70" y="186">MOB-ESCRIT</text>
+              <text x="430" y="210">MOB-MESA 2.4x0.9</text>
+            </g>
+            <path d="M40 385H400M40 380v10M400 380v10" stroke="#e8c547" style={at(300)} />
+          </g>
+
+          <g class="stair" style={at(90)}>
+            <path d="M60 280h70v70h-70zM60 294h70M60 308h70M60 322h70M60 336h70" fill="none" stroke="#e8c547" stroke-width="1.2"></path>
+          </g>
+
+          <g class="cad-walls" fill="none" stroke="#e6ebf5" stroke-width="5" stroke-linecap="square">
+            {walls.map((d) => <path d={d} />)}
+          </g>
+          <g class="window" style={at(40)}>
+            <path d="M36 90V130M40 90V130M44 90V130" stroke="#e6ebf5" stroke-width="1.2"></path>
+          </g>
+
+          <g class="doors" fill="none" stroke="#e8c547" stroke-width="1.5">
+            {doors.map((dr) => <path d={dr.d} style={at(dr.x)} />)}
+          </g>
+
+          <g class="tags font-mono" font-size="9" font-weight="600">
+            {doors.map((dr) => (
+              <g style={at(dr.x)}>
+                <rect x={dr.tx - 22} y={dr.ty - 9.5} width="44" height="13" rx="3" fill="#e8c547"></rect>
+                <text x={dr.tx} y={dr.ty} text-anchor="middle" fill="#0a0e17">PUERTA</text>
+              </g>
+            ))}
+            <g style={at(95)}>
+              <rect x="70" y="262" width="50" height="13" rx="3" fill="#e8c547"></rect>
+              <text x="95" y="271.5" text-anchor="middle" fill="#0a0e17">ESCALERA</text>
+            </g>
+            {rooms.map((r) => (
+              <g style={at(r.x)} text-anchor="middle">
+                <text x={r.x} y={r.y} fill="#e6ebf5" font-size="10" letter-spacing="1.5">{r.label}</text>
+                <text x={r.x} y={r.y + 13} fill="#8b97ad" font-size="9">{r.area}</text>
+              </g>
+            ))}
+          </g>
+
+          <g class="exits-cad font-mono" font-size="9" font-weight="700">
+            <g style={at(290)}>
+              <path d="M290 352V392m-7-9 7 9 7-9" stroke="#2fd17a" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+              <text x="305" y="388" fill="#2fd17a">SALIDA</text>
+            </g>
+            <g style={at(560)}>
+              <path d="M552 100H592m-9-7 9 7-9 7" stroke="#2fd17a" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+              <text x="590" y="86" text-anchor="end" fill="#2fd17a">SALIDA</text>
+            </g>
+          </g>
+
+          <g class="warn-win" style={at(40)}>
+            <circle cx="40" cy="110" r="16" fill="none" stroke="#f5a524" stroke-width="2"></circle>
+            <rect x="58" y="102" width="16" height="16" rx="8" fill="#f5a524"></rect>
+            <text x="66" y="114" text-anchor="middle" font-size="11" font-weight="800" fill="#0a0e17" class="font-mono">?</text>
+          </g>
+
+          <rect class="scanner" x="-90" y="0" width="90" height="400" fill="url(#scan-grad)"></rect>
+        </svg>
+        <p class="mt-2 text-right font-mono text-[0.625rem] text-slate-500">Ilustración de ejemplo</p>
+      </div>
+
+      <div class="flex flex-col border-t border-line bg-surface p-5 sm:p-6 lg:border-t-0 lg:border-l">
+        <p class="font-mono text-[0.6875rem] tracking-widest text-ink-muted uppercase">Registro del análisis</p>
+        <ol class="log mt-4 space-y-2.5 font-mono text-[0.8125rem] leading-snug">
+          {log.map((l, i) => (
+            <li class="flex gap-2.5" style={`--l:${i}`}>
+              <span
+                class:list={[
+                  "shrink-0",
+                  l.tone === "ok" && "text-accent",
+                  l.tone === "warn" && "text-warn",
+                  l.tone === "accent" && "text-accent",
+                  !l.tone && "text-ink-muted",
+                ]}
+                aria-hidden="true"
+              >
+                {l.tone === "ok" ? "✓" : l.tone === "warn" ? "?" : l.tone === "accent" ? "→" : "›"}
+              </span>
+              <span class:list={[l.tone === "accent" && "font-semibold text-accent", l.tone === "warn" && "text-warn"]}>{l.text}</span>
+            </li>
+          ))}
+        </ol>
+        <div class="mt-auto pt-6">
+          <div class="h-1.5 overflow-hidden rounded-full bg-bg-sunken">
+            <div class="progress h-full rounded-full bg-accent"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cad-walls path { stroke-dasharray: 1; stroke-dashoffset: 0; }
+  .room-fills path,
+  .tags g,
+  .exits-cad g,
+  .warn-win { opacity: 0; }
+  .room-fills path { transition: opacity 0.6s; }
+  .log li { opacity: 0; transform: translateX(-8px); }
+  .progress { transform: scaleX(0); transform-origin: left; }
+
+  .is-visible .scanner { animation: scan 2.8s cubic-bezier(0.45, 0, 0.55, 1) 0.4s forwards; }
+  .is-visible .room-fills path { animation: room 1.2s ease-out var(--t) forwards; }
+  .is-visible .furniture > * { animation: dim 0.6s ease-out var(--t) forwards; }
+  .is-visible .doors path { animation: door 0.6s ease-out var(--t) forwards; }
+  .is-visible .stair { animation: door 0.6s ease-out var(--t) forwards; }
+  .is-visible .tags g { animation: tag 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--t) + 0.15s) forwards; }
+  .is-visible .exits-cad g { animation: tag 0.5s ease-out calc(var(--t) + 0.2s) forwards; }
+  .is-visible .warn-win { animation: warn 1.6s ease-in-out calc(var(--t) + 0.2s) infinite; }
+  .is-visible .log li { animation: line 0.45s ease-out calc(0.5s + var(--l) * 0.38s) forwards; }
+  .is-visible .progress { animation: progress 3.4s cubic-bezier(0.65, 0, 0.35, 1) 0.4s forwards; }
+  .tags g, .exits-cad g { transform-box: fill-box; transform-origin: center; }
+
+  @keyframes scan { to { transform: translateX(690px); } }
+  @keyframes room { 0% { opacity: 0; } 35% { opacity: 0.28; } 100% { opacity: 0.08; } }
+  @keyframes dim { to { opacity: 0.18; } }
+  @keyframes door { 50% { filter: drop-shadow(0 0 6px #e8c547); } to { filter: none; } }
+  @keyframes tag { from { opacity: 0; scale: 0.6; } to { opacity: 1; scale: 1; } }
+  @keyframes warn { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+  @keyframes line { to { opacity: 1; transform: none; } }
+  @keyframes progress { to { transform: scaleX(1); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .room-fills path { opacity: 0.08; }
+    .tags g, .exits-cad g, .warn-win, .log li { opacity: 1; transform: none; }
+    .furniture > * { opacity: 0.18; }
+    .progress { transform: none; }
+    .scanner { display: none; }
+  }
+</style>
