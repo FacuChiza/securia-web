@@ -1,0 +1,409 @@
+{
+ "secciones": [
+  {
+   "titulo": "Datos del establecimiento",
+   "intro": "Tienen que coincidir con la habilitación: la presentación se rechaza si no coinciden.",
+   "preguntas": [
+    {
+     "texto": "Razón social del titular",
+     "tipo": "texto",
+     "obligatoria": true,
+     "para": "Carátula y sección 4"
+    },
+    {
+     "texto": "Nombre comercial",
+     "tipo": "texto",
+     "obligatoria": false,
+     "para": "Sección 4"
+    },
+    {
+     "texto": "CUIT",
+     "tipo": "texto",
+     "obligatoria": true,
+     "para": "Sección 4"
+    },
+    {
+     "texto": "Domicilio exacto (calle, número, piso, unidad, localidad)",
+     "tipo": "texto",
+     "obligatoria": true,
+     "para": "Sección 4"
+    },
+    {
+     "texto": "Actividad o rubro habilitado",
+     "tipo": "texto",
+     "obligatoria": true,
+     "para": "Sección 4, procedimientos y riesgos",
+     "ejemplo": "Restaurante con espectáculos"
+    },
+    {
+     "texto": "Número o tipo de habilitación vigente",
+     "tipo": "texto",
+     "obligatoria": true,
+     "para": "Sección 4.1"
+    },
+    {
+     "texto": "Grupo del Sistema de Autoprotección, si ya lo conoce",
+     "tipo": "opcion",
+     "obligatoria": false,
+     "para": "Sección 4 y 11",
+     "opciones": [
+      "1",
+      "2",
+      "3",
+      "No sé"
+     ]
+    },
+    {
+     "texto": "¿Comparte salidas, escaleras o espacios comunes con otros locales, oficinas o viviendas?",
+     "tipo": "si_no",
+     "obligatoria": true,
+     "para": "Sección 1 (SAP integral)"
+    },
+    {
+     "texto": "¿Tiene alguna intimación o clausura vigente?",
+     "tipo": "si_no",
+     "obligatoria": true,
+     "para": "Sección 2"
+    },
+    {
+     "texto": "Teléfono del titular o responsable que atienda las 24 horas",
+     "tipo": "texto",
+     "obligatoria": true,
+     "para": "Sección 4.6"
+    },
+    {
+     "texto": "Persona de contacto para este trabajo (nombre, cargo, teléfono, correo)",
+     "tipo": "texto",
+     "obligatoria": true,
+     "para": "Coordinación"
+    }
+   ]
+  },
+  {
+   "titulo": "El edificio",
+   "intro": "El plano dice cómo es el edificio; estas preguntas cubren lo que el plano no muestra o puede haber cambiado.",
+   "preguntas": [
+    {
+     "texto": "Plantas que usa el establecimiento y qué se hace en cada una (subsuelo, planta baja, pisos, entrepisos, terraza accesible)",
+     "tipo": "tabla",
+     "obligatoria": true,
+     "para": "Sección 4.2 y cantidad de plantas del plan",
+     "columnas": [
+      "Planta",
+      "Uso",
+      "Superficie aprox. m²"
+     ],
+     "ejemplo": "Planta baja | salón y cocina | 580"
+    },
+    {
+     "texto": "Reformas, tabiques, depósitos o equipos fijos que NO están en el plano",
+     "tipo": "texto",
+     "obligatoria": true,
+     "para": "Recorridos y salidas: un tabique nuevo cambia la ruta"
+    },
+    {
+     "texto": "Escaleras: cuántas, si son abiertas o cerradas con puertas, y a qué plantas llegan",
+     "tipo": "texto",
+     "obligatoria": false,
+     "para": "Sección 4.14 (caja de escalera)"
+    },
+    {
+     "texto": "Ascensores o montacargas: cuántos y a qué plantas llegan",
+     "tipo": "texto",
+     "obligatoria": false,
+     "para": "Plano de evacuación (no usar en emergencia)"
+    },
+    {
+     "texto": "¿Alguna puerta de salida queda con llave, candado o traba durante el horario de atención? ¿Quién tiene la llave? ¿Hay barras antipánico?",
+     "tipo": "texto",
+     "obligatoria": true,
+     "para": "Sección 4.14: la guía pide explicar cómo se abre"
+    },
+    {
+     "texto": "Acceso de bomberos: ancho y alto del ingreso, si la calle es angosta, de un solo sentido o con mucho tránsito",
+     "tipo": "texto",
+     "obligatoria": true,
+     "para": "Sección 4.15"
+    },
+    {
+     "texto": "Qué hay alrededor: industrias, estaciones de servicio, depósitos, escuelas, zona inundable, veredas angostas",
+     "tipo": "texto",
+     "obligatoria": true,
+     "para": "Secciones 4.7 y 4.13"
+    }
+   ]
+  },
+  {
+   "titulo": "Funcionamiento y ocupación",
+   "intro": "Con esto se calcula cuánta gente puede haber en el peor momento y cuántos líderes de evacuación hacen falta.",
+   "preguntas": [
+    {
+     "texto": "Turnos de trabajo: días, horario, cantidad de personal y público máximo esperado en cada uno",
+     "tipo": "tabla",
+     "obligatoria": true,
+     "para": "Secciones 4.3 y 4.4; líderes al 10% del personal",
+     "columnas": [
+      "Turno",
+      "Días",
+      "Horario",
+      "Personal",
+      "Público máx."
+     ],
+     "ejemplo": "Noche | martes a domingo | 19:30 a 01:30 | 22 | 200"
+    },
+    {
+     "texto": "¿Queda gente fuera de horario? (limpieza, seguridad, mantenimiento, carga y descarga)",
+     "tipo": "texto",
+     "obligatoria": true,
+     "para": "Sección 4.4 (ocupación nocturna)"
+    },
+    {
+     "texto": "Días o fechas con más público que lo normal (eventos, temporada alta, liquidaciones)",
+     "tipo": "texto",
+     "obligatoria": false,
+     "para": "Sección 4.4 (ocupación máxima)"
+    },
+    {
+     "texto": "Personal externo habitual: proveedores, repartidores, técnicos, personal tercerizado",
+     "tipo": "texto",
+     "obligatoria": false,
+     "para": "Sección 4.4 y roles"
+    },
+    {
+     "texto": "Personas con movilidad reducida o que necesitan ayuda para evacuar (empleados o público frecuente): cuántas, en qué planta y quién las asiste",
+     "tipo": "texto",
+     "obligatoria": true,
+     "para": "Sección 4.5"
+    }
+   ]
+  },
+  {
+   "titulo": "Personal y roles de emergencia",
+   "intro": "La guía pide al menos un líder por planta con su suplente, en todos los turnos, y que nadie tenga dos roles a la vez.",
+   "preguntas": [
+    {
+     "texto": "Responsable de evacuación y líderes por planta y turno, cada uno con su suplente",
+     "tipo": "tabla",
+     "obligatoria": true,
+     "para": "Sección 7",
+     "columnas": [
+      "Rol",
+      "Planta",
+      "Turno",
+      "Titular",
+      "Suplente"
+     ],
+     "ejemplo": "Líder de planta | Planta baja | Noche | Juan Pérez | Ana Gómez"
+    },
+    {
+     "texto": "¿El personal ya recibió capacitación en evacuación, uso de matafuegos o primeros auxilios? ¿Cuándo y quién la dio?",
+     "tipo": "texto",
+     "obligatoria": true,
+     "para": "Secciones 9 y tiempo de reacción"
+    },
+    {
+     "texto": "¿Ya hay un plan de evacuación en práctica que el personal conozca?",
+     "tipo": "si_no",
+     "obligatoria": true,
+     "para": "Tiempo de evacuación (retardo)"
+    },
+    {
+     "texto": "Días y horarios posibles para la capacitación del personal",
+     "tipo": "texto",
+     "obligatoria": false,
+     "para": "Sección 9"
+    }
+   ]
+  },
+  {
+   "titulo": "Instalaciones y equipos",
+   "intro": "Ubicación de cortes y equipos. Si algo no existe, indicarlo: también es un dato.",
+   "preguntas": [
+    {
+     "texto": "Tablero eléctrico general: dónde está y cómo se corta la luz",
+     "tipo": "texto",
+     "obligatoria": true,
+     "para": "Secciones 4.17 y 5"
+    },
+    {
+     "texto": "Gas: natural o envasado (garrafas), dónde está la llave de paso general",
+     "tipo": "texto",
+     "obligatoria": true,
+     "para": "Secciones 4.17 y 5"
+    },
+    {
+     "texto": "Otros equipos a detener en una emergencia (extracción, calderas, cámaras de frío, máquinas)",
+     "tipo": "texto",
+     "obligatoria": false,
+     "para": "Sección 4.17"
+    },
+    {
+     "texto": "¿Tiene detección automática de incendio (detectores conectados a una central)?",
+     "tipo": "opcion",
+     "obligatoria": true,
+     "para": "Sección 5 y tiempo de detección",
+     "opciones": [
+      "Sí, automática",
+      "No"
+     ]
+    },
+    {
+     "texto": "Alarma de evacuación",
+     "tipo": "opcion",
+     "obligatoria": true,
+     "para": "Secciones 5 y 6.1; tiempo de alarma",
+     "opciones": [
+      "Automática (central)",
+      "Manual (pulsadores o sirena)",
+      "No hay"
+     ]
+    },
+    {
+     "texto": "Extintores existentes: cantidad, tipo (ABC, CO2, K) y fecha de vencimiento de la carga",
+     "tipo": "texto",
+     "obligatoria": true,
+     "para": "Sección 5"
+    },
+    {
+     "texto": "Hidrantes, mangueras o rociadores",
+     "tipo": "texto",
+     "obligatoria": false,
+     "para": "Secciones 4.9 y 5"
+    },
+    {
+     "texto": "Luces de emergencia: cantidad y dónde están",
+     "tipo": "texto",
+     "obligatoria": true,
+     "para": "Secciones 4.14 y 5"
+    },
+    {
+     "texto": "Carteles de salida y de extintores: ¿hay? ¿son luminosos o fotoluminiscentes?",
+     "tipo": "texto",
+     "obligatoria": true,
+     "para": "Sección 4.14 (señalización)"
+    },
+    {
+     "texto": "Grupo electrógeno",
+     "tipo": "texto",
+     "obligatoria": false,
+     "para": "Sección 5"
+    },
+    {
+     "texto": "Botiquín y desfibrilador (DEA): ¿hay? ¿dónde?",
+     "tipo": "texto",
+     "obligatoria": true,
+     "para": "Sección 5"
+    }
+   ]
+  },
+  {
+   "titulo": "Riesgos",
+   "intro": "Para el análisis de riesgos y, si corresponde, el cálculo de carga de fuego.",
+   "preguntas": [
+    {
+     "texto": "Procesos, máquinas o sustancias peligrosas (cocina con freidoras, garrafas, combustibles, químicos, hornos, soldadura)",
+     "tipo": "texto",
+     "obligatoria": true,
+     "para": "Secciones 4.16 y 4.18"
+    },
+    {
+     "texto": "Materiales almacenados por sector con kilos aproximados (papel, cartón, madera, plásticos, telas, combustibles). Solo si se pide carga de fuego",
+     "tipo": "tabla",
+     "obligatoria": false,
+     "para": "Carga de fuego (sección 13)",
+     "columnas": [
+      "Sector",
+      "Material",
+      "Kg aprox."
+     ],
+     "ejemplo": "Depósito | cartón y papel | 300"
+    },
+    {
+     "texto": "¿Hubo incendios, escapes de gas u otras emergencias antes? ¿Qué pasó?",
+     "tipo": "texto",
+     "obligatoria": false,
+     "para": "Sección 4.18"
+    }
+   ]
+  },
+  {
+   "titulo": "Evacuación y contactos",
+   "intro": "Lo que va en la lámina de cada planta y en el plan.",
+   "preguntas": [
+    {
+     "texto": "Punto de encuentro exterior propuesto (lugar seguro, lejos de la fachada y sin cortar la calle)",
+     "tipo": "texto",
+     "obligatoria": true,
+     "para": "Sección 6.2 y planos",
+     "ejemplo": "Vereda de enfrente, frente a la plaza"
+    },
+    {
+     "texto": "Teléfonos útiles además de 100, 107 y 911: comisaría, hospital cercano, empresa de gas, de electricidad, emergencias médicas privadas",
+     "tipo": "tabla",
+     "obligatoria": false,
+     "para": "Planos y sección 13",
+     "columnas": [
+      "Servicio",
+      "Teléfono"
+     ]
+    },
+    {
+     "texto": "Fechas posibles para los dos simulacros anuales (separados al menos 3 meses)",
+     "tipo": "texto",
+     "obligatoria": false,
+     "para": "Sección 12"
+    }
+   ]
+  }
+ ],
+ "adjuntos": [
+  {
+   "texto": "Plano de AutoCAD (DWG o DXF) de cada planta",
+   "obligatorio": true,
+   "para": "Superficies, ocupación, recorridos, salidas y láminas de evacuación",
+   "detalle": "Puede ser un solo archivo con todas las plantas, indicando cuál es cuál. Con nombres de locales y puertas dibujadas."
+  },
+  {
+   "texto": "Planos de habilitación con sello de presentación",
+   "obligatorio": true,
+   "para": "Sección 4.11"
+  },
+  {
+   "texto": "Constancia de habilitación (plancheta, QR o certificado)",
+   "obligatorio": true,
+   "para": "Sección 4.1"
+  },
+  {
+   "texto": "Comprobante de pago de la tarifaria a nombre de la razón social",
+   "obligatorio": true,
+   "para": "Sección 3 (CABA)"
+  },
+  {
+   "texto": "Certificado final de incendio o carátula del plano de condiciones contra incendio",
+   "obligatorio": false,
+   "para": "Sección 4.8",
+   "detalle": "Si existe."
+  },
+  {
+   "texto": "Código QR del año de instalaciones fijas y de detección automática",
+   "obligatorio": false,
+   "para": "Secciones 4.9 y 4.10",
+   "detalle": "Solo si las tiene."
+  },
+  {
+   "texto": "Constancia de la última recarga de extintores",
+   "obligatorio": true,
+   "para": "Sección 5"
+  },
+  {
+   "texto": "Fotos: fachada, cada salida, escaleras, tablero eléctrico, llave de gas, extintores y el recorrido desde el punto más alejado hasta cada salida",
+   "obligatorio": true,
+   "para": "Secciones 4.12, 4.17 y 6.2"
+  },
+  {
+   "texto": "Lista del personal con nombre, apellido y DNI",
+   "obligatorio": true,
+   "para": "Sección 9 (planilla de capacitación) y roles"
+  }
+ ]
+}

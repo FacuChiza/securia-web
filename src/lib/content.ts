@@ -161,6 +161,10 @@ export const faqs: Faq[] = [
     a: "Cada planta incluye su lámina de evacuación y su parte de la documentación del plan: memoria descriptiva, cálculo de medios de escape, roles, procedimientos y equipamiento. Todo editable, para que lo ajustes antes de firmar.",
   },
   {
+    q: "¿Qué información tengo que juntar?",
+    a: "El plano en DWG o DXF de cada planta y el cuestionario completo: datos del establecimiento, turnos y ocupación, roles de emergencia, instalaciones, riesgos y contactos. Lo podés descargar más arriba y mandárselo a tu cliente.",
+  },
+  {
     q: "¿Qué no incluye?",
     a: "Por ahora no incluye el estudio de carga de fuego, la capacitación de brigadistas ni la organización de simulacros.",
   },

@@ -12,6 +12,7 @@ Landing de Securia: asistente con IA que lee planos de AutoCAD y propone planos 
 - Astro 7 + Tailwind 4 (vía @tailwindcss/vite), estático, sin JS de framework.
 - Copy y precios en `src/lib/content.ts`. Secciones en `src/components/`. Animaciones de scroll: clase `.reveal` (+ `--d` para el escalonado) y `data-observe`; el observer está en Base.astro.
 - Tokens de diseño (OKLCH, claro/oscuro con `data-theme`) en `src/styles/global.css`.
+- Cuestionario: `src/data/cuestionario.json` y `public/descargas/` son copias de /mnt/project-files/evacuacion/cuestionario/ (los genera el hilo del plan de evacuación). Si cambian, volver a copiar.
 - Lista de espera: POST JSON a `PUBLIC_WAITLIST_ENDPOINT` (.env). Sin esa variable no guarda nada.
 
 ## Convenciones

@@ -1,0 +1,161 @@
+---
+import data from "../data/cuestionario.json";
+
+interface Pregunta { texto: string; obligatoria: boolean }
+interface Seccion { titulo: string; intro: string; preguntas: Pregunta[] }
+interface Adjunto { texto: string; obligatorio: boolean; detalle?: string }
+
+const secciones = data.secciones as Seccion[];
+const adjuntos = data.adjuntos as Adjunto[];
+const total = secciones.reduce((n, s) => n + s.preguntas.length, 0);
+const SAMPLE = 4;
+
+const resumen = secciones.map((s) => {
+  const ordered = [...s.preguntas.filter((p) => p.obligatoria), ...s.preguntas.filter((p) => !p.obligatoria)];
+  const sample = ordered.slice(0, SAMPLE).map((p) => p.texto.split(". ")[0] ?? p.texto);
+  return { titulo: s.titulo, intro: s.intro, count: s.preguntas.length, sample, rest: s.preguntas.length - sample.length };
+});
+---
+
+<section id="informacion" class="border-y border-line bg-bg-sunken">
+  <div class="mx-auto max-w-6xl px-5 py-24">
+    <div class="flex flex-wrap items-end justify-between gap-8">
+      <div class="max-w-2xl">
+        <p class="eyebrow reveal mb-4">Qué necesitamos además del plano</p>
+        <h2 class="reveal text-3xl font-semibold sm:text-4xl" style="--d:1">El plano muestra el edificio. El cuestionario cuenta cómo funciona.</h2>
+        <p class="reveal mt-4 text-lg leading-relaxed text-ink-muted" style="--d:2">
+          Un plan de evacuación necesita saber cuánta gente hay en cada turno, quién hace qué en una emergencia y qué
+          instalaciones tiene el edificio. Lo resumimos en <span class="font-semibold text-ink tabular-nums">{total} preguntas</span> en{" "}
+          <span class="tabular-nums">{secciones.length}</span> bloques, más{" "} <span class="tabular-nums">{adjuntos.length}</span>{" "}documentos para adjuntar.
+        </p>
+      </div>
+      <div class="reveal flex flex-wrap gap-3" style="--d:3">
+        <a href="/descargas/cuestionario-plan-evacuacion.pdf" download class="btn btn-primary">
+          <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"></path></svg>
+          Cuestionario en PDF
+        </a>
+        <a href="/descargas/cuestionario-plan-evacuacion.docx" download class="btn btn-ghost">Versión Word</a>
+      </div>
+    </div>
+
+    <div class="reveal mt-12 grid overflow-hidden rounded-2xl border border-line bg-surface shadow-2 grid-cols-[minmax(0,1fr)] lg:grid-cols-[18rem_minmax(0,1fr)]" style="--d:2">
+      <div class="tabs flex gap-1 overflow-x-auto border-b border-line p-2 lg:flex-col lg:border-r lg:border-b-0" role="tablist" aria-label="Bloques del cuestionario">
+        {resumen.map((s, i) => (
+          <button
+            type="button"
+            role="tab"
+            id={`tab-${i}`}
+            aria-controls={`panel-${i}`}
+            aria-selected={i === 0 ? "true" : "false"}
+            tabindex={i === 0 ? 0 : -1}
+            class="tab group flex shrink-0 items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm font-medium transition-colors"
+          >
+            <span class="num grid size-7 shrink-0 place-items-center rounded-md border border-line font-mono text-[0.6875rem] tabular-nums transition-colors">{String(i + 1).padStart(2, "0")}</span>
+            <span class="whitespace-nowrap lg:whitespace-normal">{s.titulo}</span>
+            <span class="ml-auto hidden font-mono text-[0.6875rem] text-ink-muted tabular-nums lg:inline">{s.count}</span>
+          </button>
+        ))}
+      </div>
+      <div class="relative min-h-80 p-6 sm:p-8">
+        {resumen.map((s, i) => (
+          <div role="tabpanel" id={`panel-${i}`} aria-labelledby={`tab-${i}`} class="panel" hidden={i !== 0} tabindex="0">
+            <p class="font-mono text-[0.6875rem] tracking-widest text-ink-muted uppercase">Bloque {i + 1} · {s.count} preguntas</p>
+            <h3 class="mt-2 text-2xl font-semibold">{s.titulo}</h3>
+            <p class="mt-2 max-w-prose text-ink-muted">{s.intro}</p>
+            <ul class="mt-6 space-y-2.5">
+              {s.sample.map((q, j) => (
+                <li class="q flex gap-3 rounded-lg border border-line bg-bg px-4 py-3" style={`--j:${j}`}>
+                  <span class="mt-1.5 size-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true"></span>
+                  <span>{q}</span>
+                </li>
+              ))}
+            </ul>
+            {s.rest > 0 && <p class="mt-4 text-sm text-ink-muted">Y {s.rest} {s.rest === 1 ? "pregunta más" : "preguntas más"} en el cuestionario.</p>}
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="mt-16 grid gap-10 lg:grid-cols-[1fr_1.4fr]">
+      <div>
+        <h3 class="reveal text-2xl font-semibold">Documentos para adjuntar</h3>
+        <p class="reveal mt-3 leading-relaxed text-ink-muted" style="--d:1">
+          El plano en DWG o DXF va primero: de ahí salen superficies, ocupación, recorridos y las láminas. El resto respalda
+          lo que dice el plan.
+        </p>
+        <div class="reveal mt-6 rounded-xl border border-warn/40 bg-warn/10 p-4 text-sm leading-relaxed" style="--d:2">
+          <p class="font-semibold">Lo que no se sepa, se deja en blanco.</p>
+          <p class="mt-1 text-ink-muted">Queda pendiente y se completa en la visita del profesional. Un dato inventado en el plan es peor que uno que falta.</p>
+        </div>
+        <p class="reveal mt-4 text-xs leading-relaxed text-ink-muted" style="--d:3">
+          La lista sigue la guía del Sistema de Autoprotección de CABA. En otras jurisdicciones algunos documentos pueden cambiar.
+        </p>
+      </div>
+      <ul class="docs-list grid gap-2.5 sm:grid-cols-2" data-observe>
+        {adjuntos.map((a, i) => (
+          <li class="doc flex gap-3 rounded-xl border border-line bg-surface p-4" style={`--j:${i}`}>
+            <span class="check mt-0.5 grid size-5 shrink-0 place-items-center rounded-md border-2 border-accent text-accent" aria-hidden="true">
+              <svg viewBox="0 0 24 24" class="size-3.5" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10" pathLength="1"></path></svg>
+            </span>
+            <span class="min-w-0">
+              <span class="block text-sm font-medium leading-snug">{a.texto}</span>
+              <span class:list={["mt-1.5 inline-block rounded-full px-2 py-0.5 font-mono text-[0.625rem] font-semibold tracking-wider uppercase", a.obligatorio ? "bg-accent-soft text-accent" : "bg-bg-sunken text-ink-muted"]}>
+                {a.obligatorio ? "Obligatorio" : (a.detalle ?? "Si existe").replace(/\.$/, "")}
+              </span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .tab[aria-selected="true"] { background: var(--accent-soft); color: var(--ink); }
+  .tab[aria-selected="true"] .num { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .tab[aria-selected="false"] { color: var(--ink-muted); }
+  .tab[aria-selected="false"]:hover { background: var(--bg-sunken); color: var(--ink); }
+
+  .panel:not([hidden]) { animation: panel-in 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+  .panel:not([hidden]) .q { opacity: 0; animation: q-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) calc(0.08s + var(--j) * 70ms) forwards; }
+
+  .doc { opacity: 0; transform: translateY(10px); }
+  .check path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .is-visible .doc { animation: q-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--j) * 90ms) forwards; }
+  .is-visible .check path { animation: tick 0.4s ease-out calc(0.35s + var(--j) * 90ms) forwards; }
+
+  @keyframes panel-in { from { opacity: 0; transform: translateX(14px); } }
+  @keyframes q-in { to { opacity: 1; transform: none; } }
+  @keyframes tick { to { stroke-dashoffset: 0; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .doc, .panel .q { opacity: 1; transform: none; animation: none; }
+    .check path { stroke-dashoffset: 0; }
+  }
+</style>
+
+<script>
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>("#informacion [role=tab]"));
+  const select = (tab: HTMLButtonElement, focus = false) => {
+    for (const t of tabs) {
+      const on = t === tab;
+      t.setAttribute("aria-selected", String(on));
+      t.tabIndex = on ? 0 : -1;
+      const panel = document.getElementById(t.getAttribute("aria-controls") ?? "");
+      if (panel) panel.hidden = !on;
+    }
+    if (focus) tab.focus();
+    tab.scrollIntoView({ block: "nearest", inline: "nearest" });
+  };
+  tabs.forEach((tab, i) => {
+    tab.addEventListener("click", () => select(tab));
+    tab.addEventListener("keydown", (e) => {
+      const keys: Record<string, number> = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
+      const step = keys[e.key];
+      if (step === undefined) return;
+      e.preventDefault();
+      const next = tabs[(i + step + tabs.length) % tabs.length];
+      if (next) select(next, true);
+    });
+  });
+</script>
