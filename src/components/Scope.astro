@@ -1,0 +1,54 @@
+---
+const does = [
+  "Lee el DWG y propone recorridos, salidas, extintores y señalética.",
+  "Redacta un borrador de la documentación del plan con los datos que se le dan.",
+  "Marca lo que no puede interpretar o lo que falta, en lugar de suponerlo.",
+  "Deja todo editable para que el profesional lo corrija.",
+];
+const doesNot = [
+  "Firmar el plan ni presentarlo ante ningún organismo.",
+  "Verificar en el lugar que puertas, luces de emergencia o extintores funcionen.",
+  "Decidir qué normativa corresponde a cada edificio o jurisdicción.",
+  "Completar datos que el cliente no informó: quedan pendientes.",
+  "Garantizar que el plan sea aprobado por la autoridad.",
+  "Hacer el estudio de carga de fuego, capacitar al personal o dirigir simulacros.",
+];
+---
+
+<section id="alcance" class="mx-auto max-w-6xl px-5 py-24">
+  <div class="max-w-2xl">
+    <p class="eyebrow reveal mb-4">Alcance</p>
+    <h2 class="reveal text-3xl font-semibold sm:text-4xl" style="--d:1">Es una herramienta. No es un profesional.</h2>
+    <p class="reveal mt-4 text-lg leading-relaxed text-ink-muted" style="--d:2">
+      Securia acelera el trabajo de quien está habilitado para hacerlo. Todo lo que genera es un borrador que el
+      profesional revisa, corrige, verifica en el lugar y firma bajo su responsabilidad.
+    </p>
+  </div>
+  <div class="mt-12 grid gap-5 md:grid-cols-2">
+    <div class="reveal reveal-left rounded-2xl border border-line bg-surface p-6 sm:p-7">
+      <h3 class="flex items-center gap-2.5 text-lg font-semibold">
+        <span class="grid size-7 place-items-center rounded-full bg-accent text-on-accent" aria-hidden="true">
+          <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"></path></svg>
+        </span>
+        Lo que hace
+      </h3>
+      <ul class="mt-5 space-y-3 text-ink-muted">
+        {does.map((t) => <li class="flex gap-3"><span class="mt-2 size-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true"></span>{t}</li>)}
+      </ul>
+    </div>
+    <div class="reveal reveal-right rounded-2xl border border-line bg-surface p-6 sm:p-7">
+      <h3 class="flex items-center gap-2.5 text-lg font-semibold">
+        <span class="grid size-7 place-items-center rounded-full bg-fire text-white" aria-hidden="true">
+          <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M7 7l10 10M17 7 7 17"></path></svg>
+        </span>
+        Lo que no hace ni reemplaza
+      </h3>
+      <ul class="mt-5 space-y-3 text-ink-muted">
+        {doesNot.map((t) => <li class="flex gap-3"><span class="mt-2 size-1.5 shrink-0 rounded-full bg-fire" aria-hidden="true"></span>{t}</li>)}
+      </ul>
+    </div>
+  </div>
+  <p class="reveal mt-6 text-sm text-ink-muted">
+    Más detalle en el <a href="/legal" class="font-medium text-accent underline underline-offset-4">aviso legal y alcance del servicio</a>.
+  </p>
+</section>

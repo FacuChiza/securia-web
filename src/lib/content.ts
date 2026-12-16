@@ -92,7 +92,7 @@ export const capabilities: Capability[] = [
   },
   {
     icon: "sheet",
-    title: "Lámina lista para imprimir",
+    title: "Lámina lista para revisar",
     body: "Leyenda, orientación, escala y usted está aquí con el criterio de ISO 23601.",
   },
 ];
@@ -135,6 +135,10 @@ export const faqs: Faq[] = [
   {
     q: "¿Securia reemplaza al profesional?",
     a: "No. Hace el trabajo repetitivo y te muestra cada criterio que aplicó. La revisión, las decisiones y la firma siguen siendo del profesional habilitado.",
+  },
+  {
+    q: "¿Quién responde por el plan?",
+    a: "El profesional habilitado que lo firma. Securia entrega un borrador; verificar el edificio en el lugar, validar cada cálculo y presentar el plan siguen siendo tareas del profesional.",
   },
   {
     q: "¿Necesito AutoCAD?",

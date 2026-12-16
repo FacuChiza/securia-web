@@ -116,13 +116,13 @@ const resumen = secciones.map((s) => {
   .tab[aria-selected="false"] { color: var(--ink-muted); }
   .tab[aria-selected="false"]:hover { background: var(--bg-sunken); color: var(--ink); }
 
-  .panel:not([hidden]) { animation: panel-in 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
-  .panel:not([hidden]) .q { opacity: 0; animation: q-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) calc(0.08s + var(--j) * 70ms) forwards; }
+  .panel:not([hidden]) { animation: panel-in 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
+  .panel:not([hidden]) .q { opacity: 0; animation: q-in 0.32s cubic-bezier(0.22, 1, 0.36, 1) calc(0.06s + var(--j) * 49ms) forwards; }
 
   .doc { opacity: 0; transform: translateY(10px); }
   .check path { stroke-dasharray: 1; stroke-dashoffset: 1; }
-  .is-visible .doc { animation: q-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--j) * 90ms) forwards; }
-  .is-visible .check path { animation: tick 0.4s ease-out calc(0.35s + var(--j) * 90ms) forwards; }
+  .is-visible .doc { animation: q-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--j) * 63ms) forwards; }
+  .is-visible .check path { animation: tick 0.28s ease-out calc(0.24s + var(--j) * 63ms) forwards; }
 
   @keyframes panel-in { from { opacity: 0; transform: translateX(14px); } }
   @keyframes q-in { to { opacity: 1; transform: none; } }
