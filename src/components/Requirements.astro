@@ -35,6 +35,7 @@ const resumen = secciones.map((s) => {
           Cuestionario en PDF
         </a>
         <a href="/descargas/cuestionario-plan-evacuacion.docx" download class="btn btn-ghost">Versión Word</a>
+        <a href="/descargas/planilla-inventario-carga-fuego.xlsx" download class="btn btn-ghost" title="Solo si se pide el estudio de carga de fuego">Planilla de carga de fuego</a>
       </div>
     </div>
 
@@ -100,7 +101,7 @@ const resumen = secciones.map((s) => {
             <span class="min-w-0">
               <span class="block text-sm font-medium leading-snug">{a.texto}</span>
               <span class:list={["mt-1.5 inline-block rounded-full px-2 py-0.5 font-mono text-[0.625rem] font-semibold tracking-wider uppercase", a.obligatorio ? "bg-accent-soft text-accent" : "bg-bg-sunken text-ink-muted"]}>
-                {a.obligatorio ? "Obligatorio" : (a.detalle ?? "Si existe").replace(/\.$/, "")}
+                {a.obligatorio ? "Obligatorio" : (a.detalle ?? "Si existe").split(". ")[0]?.replace(/\.$/, "")}
               </span>
             </span>
           </li>

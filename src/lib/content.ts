@@ -170,7 +170,7 @@ export const faqs: Faq[] = [
   },
   {
     q: "¿Qué no incluye?",
-    a: "Por ahora no incluye el estudio de carga de fuego, la capacitación de brigadistas ni la organización de simulacros.",
+    a: "El precio por planta no incluye el estudio de carga de fuego, la capacitación de brigadistas ni la organización de simulacros. Si se pide el estudio de carga de fuego, el inventario se releva con la planilla que se descarga junto al cuestionario.",
   },
   {
     q: "¿Los precios son definitivos?",

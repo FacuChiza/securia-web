@@ -307,16 +307,16 @@
      "para": "Secciones 4.16 y 4.18"
     },
     {
-     "texto": "Materiales almacenados por sector con kilos aproximados (papel, cartón, madera, plásticos, telas, combustibles). Solo si se pide carga de fuego",
+     "texto": "Materiales que pueden arder, por sector, con cantidades aproximadas (muebles, mercadería, papeles, envases, combustibles, garrafas). Si se pide el estudio de carga de fuego, se completa en la planilla Excel de inventario que se manda aparte; acá alcanza un resumen",
      "tipo": "tabla",
      "obligatoria": false,
-     "para": "Carga de fuego (sección 13)",
+     "para": "Estudio de carga de fuego y sección 13",
      "columnas": [
       "Sector",
       "Material",
-      "Kg aprox."
+      "Cantidad (kg, litros o unidades)"
      ],
-     "ejemplo": "Depósito | cartón y papel | 300"
+     "ejemplo": "Depósito | cajas de cartón | 300 kg"
     },
     {
      "texto": "¿Hubo incendios, escapes de gas u otras emergencias antes? ¿Qué pasó?",
@@ -348,6 +348,31 @@
      ]
     },
     {
+     "texto": "Calles que rodean el edificio: la del frente (entrada) y, si las hay, la de la esquina, la del fondo y la del otro costado",
+     "tipo": "tabla",
+     "obligatoria": true,
+     "para": "Plano: calles perimetrales y croquis de ubicación",
+     "columnas": [
+      "Lado (frente, fondo, izquierda, derecha)",
+      "Calle"
+     ],
+     "ejemplo": "Frente | Av. Corrientes"
+    },
+    {
+     "texto": "Ubicación de pulsadores de alarma, sirenas, extintores, hidrantes, botiquín, DEA, tablero eléctrico y llave de gas. Lo mejor es marcarlos a mano sobre el plano (ver adjuntos)",
+     "tipo": "texto",
+     "obligatoria": true,
+     "para": "Plano: equipos de incendio y sistemas de aviso",
+     "ejemplo": "Marcado en el plano adjunto"
+    },
+    {
+     "texto": "Dónde se van a colgar los planos de evacuación en cada planta. Hacen falta al menos dos por planta, en lugares de paso (entrada, pasillos, cerca de escaleras)",
+     "tipo": "texto",
+     "obligatoria": true,
+     "para": "Plano: posición de \"Usted está aquí\" en cada copia",
+     "ejemplo": "Planta baja: entrada y pasillo de sanitarios"
+    },
+    {
      "texto": "Fechas posibles para los dos simulacros anuales (separados al menos 3 meses)",
      "tipo": "texto",
      "obligatoria": false,
@@ -362,6 +387,12 @@
    "obligatorio": true,
    "para": "Superficies, ocupación, recorridos, salidas y láminas de evacuación",
    "detalle": "Puede ser un solo archivo con todas las plantas, indicando cuál es cuál. Con nombres de locales y puertas dibujadas."
+  },
+  {
+   "texto": "Plano o croquis de cada planta con los equipos y los lugares donde se cuelgan los planos marcados a mano",
+   "obligatorio": true,
+   "para": "Equipos de incendio, sistemas de aviso y \"Usted está aquí\" de cada lámina",
+   "detalle": "Una foto clara del plano impreso marcado con birome alcanza. Marcar: extintores (E), hidrantes (H), pulsadores (P), sirenas (S), botiquín (B), DEA, tablero (T), llave de gas (G) y lugares de los planos (X)."
   },
   {
    "texto": "Planos de habilitación con sello de presentación",
@@ -399,6 +430,12 @@
    "texto": "Fotos: fachada, cada salida, escaleras, tablero eléctrico, llave de gas, extintores y el recorrido desde el punto más alejado hasta cada salida",
    "obligatorio": true,
    "para": "Secciones 4.12, 4.17 y 6.2"
+  },
+  {
+   "texto": "Planilla Excel de inventario de carga de fuego completada",
+   "obligatorio": false,
+   "para": "Estudio de carga de fuego",
+   "detalle": "Solo si se pide el estudio. La planilla trae listas de materiales y pesos por unidad de referencia."
   },
   {
    "texto": "Lista del personal con nombre, apellido y DNI",
