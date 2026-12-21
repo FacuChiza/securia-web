@@ -13,13 +13,11 @@ export interface Capability {
 export interface Plan {
   name: string;
   note: string;
-  plantas: number;
   price: number;
-  period: "pago único" | "mes";
+  period: "proyecto" | "mes";
+  credits?: number;
   featured?: boolean;
 }
-
-export const EXTRA_PLANTA = 12;
 
 export interface Faq {
   q: string;
@@ -93,7 +91,7 @@ export const capabilities: Capability[] = [
   {
     icon: "extinguisher",
     title: "Crece con tu cartera",
-    body: "Más clientes sin más horas de dibujo. Pagás por planta, cuando la necesitás.",
+    body: "Más clientes sin pagarle a un dibujante. Pagás cada proyecto según su tamaño.",
   },
 ];
 
@@ -116,10 +114,10 @@ export const norms = [
 ] as const;
 
 export const pricing: Plan[] = [
-  { name: "Planta suelta", note: "Para un trabajo puntual.", plantas: 1, price: 19, period: "pago único" },
-  { name: "Inicial", note: "Profesional independiente.", plantas: 5, price: 69, period: "mes" },
-  { name: "Profesional", note: "Cartera de clientes estable.", plantas: 15, price: 149, period: "mes", featured: true },
-  { name: "Estudio", note: "Equipos con varios matriculados.", plantas: 40, price: 299, period: "mes" },
+  { name: "Por proyecto", note: "Para un trabajo puntual.", price: 29, period: "proyecto" },
+  { name: "Inicial", note: "Profesional independiente.", price: 69, period: "mes", credits: 90 },
+  { name: "Profesional", note: "Cartera de clientes estable.", price: 149, period: "mes", credits: 190, featured: true },
+  { name: "Estudio", note: "Equipos con varios matriculados.", price: 299, period: "mes", credits: 420 },
 ];
 
 export const planDocs = [
@@ -142,7 +140,7 @@ export const faqs: Faq[] = [
   },
   {
     q: "¿En qué formato van los planos?",
-    a: "Hoy trabajamos con el plano de AutoCAD de cada planta (DWG o DXF), que es lo que suelen tener los clientes. Si solo tenés otro formato, contanos.",
+    a: "Con el DWG o el PDF del proyecto, que es lo que suele tener el cliente. Si solo hay una foto o un croquis, también se puede, con un recargo porque hay que redibujarlo.",
   },
   {
     q: "¿Qué pasa si el plano viene desprolijo?",
@@ -157,12 +155,16 @@ export const faqs: Faq[] = [
     a: "Estamos en desarrollo. Vamos a abrir el acceso anticipado de a poco, empezando por quienes se anoten en la lista.",
   },
   {
-    q: "¿Qué cuenta como una planta?",
-    a: "Cada nivel del edificio. Un edificio de planta baja y dos pisos son tres plantas, aunque cada una tenga varios ambientes.",
+    q: "¿Cómo se calcula el precio?",
+    a: "Por proyecto: una base, más los metros cubiertos, las plantas y las escaleras, ajustado por el uso del edificio. Securia lee el plano, te propone esos datos, los confirmás y ves el precio antes de pagar.",
   },
   {
-    q: "¿Qué incluye cada planta?",
-    a: "Cada planta incluye su lámina de evacuación y su parte de la documentación del plan: memoria descriptiva, cálculo de medios de escape, roles, procedimientos y equipamiento. Todo editable, para que lo ajustes antes de firmar.",
+    q: "¿Qué incluye cada proyecto?",
+    a: "El plano de evacuación de cada planta y el plan completo: memoria descriptiva, cálculo de medios de escape, roles, procedimientos y equipamiento. Todo editable, para que lo ajustes antes de firmar.",
+  },
+  {
+    q: "¿Cómo funcionan los créditos?",
+    a: "Un crédito equivale a un dólar del precio de un proyecto. Los planes mensuales traen más créditos de los que pagás, y los que no uses se acumulan hasta dos meses.",
   },
   {
     q: "¿Qué información tengo que juntar?",
@@ -170,7 +172,7 @@ export const faqs: Faq[] = [
   },
   {
     q: "¿Qué no incluye?",
-    a: "El precio por planta no incluye el estudio de carga de fuego, la capacitación de brigadistas ni la organización de simulacros. Si se pide el estudio de carga de fuego, el inventario se releva con la planilla que se descarga junto al cuestionario.",
+    a: "El precio del proyecto no incluye el estudio de carga de fuego, la capacitación de brigadistas ni la organización de simulacros. Si se pide el estudio de carga de fuego, el inventario se releva con la planilla que se descarga junto al cuestionario.",
   },
   {
     q: "¿Los precios son definitivos?",
