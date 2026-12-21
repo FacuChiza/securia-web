@@ -29,25 +29,25 @@ const rooms = [
 ];
 
 const log: { text: string; tone?: "ok" | "warn" | "accent" }[] = [
-  { text: "Abriendo planta_baja.dwg" },
-  { text: "14 capas · 3 xrefs · 38 bloques" },
-  { text: "Muros en A-MUROS y A-MUROS-EXT", tone: "ok" },
+  { text: "Leyendo la planta baja" },
+  { text: "Plano, cuestionario y 12 fotos" },
+  { text: "Muros y aberturas identificados", tone: "ok" },
   { text: "3 puertas, 1 escalera", tone: "ok" },
-  { text: "4 locales cerrados · 416 m²", tone: "ok" },
-  { text: "2 salidas a vía pública", tone: "ok" },
+  { text: "4 ambientes · 416 m²", tone: "ok" },
+  { text: "2 salidas al exterior", tone: "ok" },
   { text: "Local 1: ¿ventana o puerta? Te pregunto", tone: "warn" },
-  { text: "Listo para calcular recorridos", tone: "accent" },
+  { text: "Listo para armar el plan", tone: "accent" },
 ];
 ---
 
-<section id="analisis" class="relative overflow-hidden border-y border-line bg-bg-sunken">
+<section id="analisis" class="relative overflow-hidden">
   <div class="mx-auto max-w-6xl px-5 py-24">
     <div class="max-w-2xl">
-      <p class="eyebrow reveal mb-4">Análisis del plano</p>
-      <h2 class="reveal text-3xl font-semibold sm:text-4xl" style="--d:1">Entiende el plano antes de tocarlo.</h2>
+      <p class="eyebrow reveal mb-4">Cómo lo entiende</p>
+      <h2 class="reveal text-3xl font-semibold sm:text-4xl" style="--d:1">Lee el espacio como lo leería un colega.</h2>
       <p class="reveal mt-4 text-lg text-ink-muted" style="--d:2">
-        Recorre el DWG capa por capa y separa lo que importa de lo que no. Muros, puertas, locales, escaleras y salidas por
-        un lado; mobiliario, cotas y textos sueltos por otro. Lo que no puede interpretar con seguridad, te lo pregunta.
+        Identifica ambientes, salidas y escaleras, descarta lo que no importa para evacuar y lo cruza con lo que contó el
+        cliente. Lo que no puede interpretar con seguridad, te lo pregunta.
       </p>
     </div>
 
@@ -57,7 +57,7 @@ const log: { text: string; tone?: "ok" | "warn" | "accent" }[] = [
           <span class="size-2.5 rounded-full bg-[#ff5f57]"></span>
           <span class="size-2.5 rounded-full bg-[#febc2e]"></span>
           <span class="size-2.5 rounded-full bg-[#28c840]"></span>
-          <span class="ml-2">planta_baja.dwg · Model</span>
+          <span class="ml-2">Planta baja · plano del cliente</span>
         </div>
         <svg viewBox="0 0 600 400" class="h-auto w-full" role="img" aria-labelledby="cad-title">
           <title id="cad-title">Ilustración del análisis de un plano: se identifican muros, puertas, locales y salidas, y se descarta el mobiliario</title>

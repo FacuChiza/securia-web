@@ -28,72 +28,72 @@ export interface Faq {
 
 export const pains = [
   {
-    title: "Limpiar el plano del cliente",
-    body: "Llega un DWG con capas mezcladas, bloques anidados y referencias externas. Antes de dibujar una flecha hay que entender qué es cada cosa.",
+    title: "Juntar la información",
+    body: "Pedirle al cliente planos, datos, horarios y responsables, y perseguir lo que falta. Cada cliente lo manda distinto.",
   },
   {
-    title: "Medir recorridos a mano",
-    body: "Polilínea por polilínea, local por local, para verificar que ningún punto quede más lejos de una salida de lo que permite la norma.",
+    title: "Pasarla al plano",
+    body: "Recorridos, salidas, extintores y señalética, planta por planta. Horas de trabajo mecánico antes de poder revisar algo.",
   },
   {
-    title: "Armar la lámina, otra vez",
-    body: "Leyenda, usted está aquí, orientación, escala y simbología. Lo mismo en cada planta y en cada cliente.",
+    title: "Escribir el plan, otra vez",
+    body: "Memoria, roles, procedimientos y cálculos con el mismo formato de siempre, y cuidando que coincidan con los planos.",
   },
 ] as const;
 
 export const steps: Step[] = [
   {
     n: "01",
-    title: "Abrís el plano",
-    body: "Trabajás sobre el DWG original, en tu AutoCAD. Securia lee capas, bloques y xrefs, e identifica muros, puertas, locales y salidas.",
+    title: "Cargás la documentación",
+    body: "Los planos del espacio y el cuestionario con cómo funciona: turnos, personal, instalaciones y riesgos.",
   },
   {
     n: "02",
-    title: "Calcula los recorridos",
-    body: "Arma el camino desde cada local hasta la salida más cercana y lo mide. Los que superan el máximo quedan marcados.",
+    title: "Securia la procesa",
+    body: "La IA entiende el edificio y su uso: salidas, recorridos, ocupación, equipamiento y lo que falta confirmar.",
   },
   {
     n: "03",
-    title: "Propone equipamiento",
-    body: "Ubica extintores según la superficie, la señalética de salida y el usted está aquí, siguiendo la normativa que aplique.",
+    title: "Recibís la solución",
+    body: "El plan de evacuación completo y el plano de cada planta, coherentes entre sí y listos para revisar.",
   },
   {
     n: "04",
-    title: "Revisás, dibuja y documenta",
-    body: "Te muestra el chequeo de calidad y lo que necesita que confirmes. Aprobás, lo dibuja en capas propias y arma la documentación.",
+    title: "Revisás y firmás",
+    body: "Ajustás lo que haga falta, verificás en el lugar y lo presentás con tu firma. El criterio final es tuyo.",
   },
 ];
 
 export const capabilities: Capability[] = [
   {
     icon: "layers",
-    title: "Lee el DWG como viene",
-    body: "Capas, bloques y referencias externas. No hace falta redibujar ni exportar a otro formato.",
-  },
-  {
-    icon: "route",
-    title: "Recorridos medidos",
-    body: "Calcula el camino real a cada salida, esquivando muros, y muestra la distancia de cada uno.",
-  },
-  {
-    icon: "extinguisher",
-    title: "Extintores y señalética",
-    body: "Propone cantidad y ubicación según superficie, y señaliza salidas y sentido de circulación.",
-  },
-  {
-    icon: "check",
-    title: "Chequeo de calidad",
-    body: "Marca salidas sin señalizar, recorridos largos y aberturas dudosas antes de que llegue a tu rótulo.",
-  },
-  {
-    icon: "cad",
-    title: "Dibuja en tu AutoCAD",
-    body: "El resultado queda en capas propias, editable. No es una imagen pegada encima del plano.",
+    title: "Todo en un solo lugar",
+    body: "Planos, cuestionario, fotos y documentos del cliente, ordenados por edificio y por planta.",
   },
   {
     icon: "sheet",
-    title: "Lámina lista para revisar",
-    body: "Leyenda, orientación, escala y usted está aquí con el criterio de ISO 23601.",
+    title: "Plan y planos que coinciden",
+    body: "Los números del documento son los mismos que los del plano. Nada se pasa a mano dos veces.",
+  },
+  {
+    icon: "check",
+    title: "Nada queda librado al azar",
+    body: "Lo que no está claro o falta, se marca como pendiente para que lo resuelvas antes de firmar.",
+  },
+  {
+    icon: "route",
+    title: "Menos idas y vueltas",
+    body: "El cliente sabe desde el primer día qué tiene que mandar, con un cuestionario claro y listo para compartir.",
+  },
+  {
+    icon: "cad",
+    title: "Editable hasta el final",
+    body: "Si querés mover un extintor o cambiar un rol, lo cambiás. Vos tenés la última palabra.",
+  },
+  {
+    icon: "extinguisher",
+    title: "Crece con tu cartera",
+    body: "Más clientes sin más horas de dibujo. Pagás por planta, cuando la necesitás.",
   },
 ];
 
@@ -141,12 +141,12 @@ export const faqs: Faq[] = [
     a: "El profesional habilitado que lo firma. Securia entrega un borrador; verificar el edificio en el lugar, validar cada cálculo y presentar el plan siguen siendo tareas del profesional.",
   },
   {
-    q: "¿Necesito AutoCAD?",
-    a: "Sí. Securia trabaja como complemento de AutoCAD en Windows, directamente sobre el DWG que ya usás.",
+    q: "¿En qué formato van los planos?",
+    a: "Hoy trabajamos con el plano de AutoCAD de cada planta (DWG o DXF), que es lo que suelen tener los clientes. Si solo tenés otro formato, contanos.",
   },
   {
     q: "¿Qué pasa si el plano viene desprolijo?",
-    a: "Si hay capas mezcladas o aberturas que no se pueden interpretar con seguridad, te lo marca y te pregunta antes de seguir. No adivina.",
+    a: "Si hay algo que no se puede interpretar con seguridad, te lo marca y te pregunta antes de seguir. No adivina.",
   },
   {
     q: "¿Sirve fuera de CABA?",
@@ -166,7 +166,7 @@ export const faqs: Faq[] = [
   },
   {
     q: "¿Qué información tengo que juntar?",
-    a: "El plano en DWG o DXF de cada planta y el cuestionario completo: datos del establecimiento, turnos y ocupación, roles de emergencia, instalaciones, riesgos y contactos. Lo podés descargar más arriba y mandárselo a tu cliente.",
+    a: "Los planos de cada planta y el cuestionario completo: datos del establecimiento, turnos y ocupación, roles de emergencia, instalaciones, riesgos y contactos. Lo podés descargar más arriba y mandárselo a tu cliente.",
   },
   {
     q: "¿Qué no incluye?",
